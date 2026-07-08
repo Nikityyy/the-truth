@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Truth - Honest Personality Test</title>
+  <meta name="description" content="A brutally honest bilingual personality test with quick and deep modes.">
+  <meta name="theme-color" content="#f7f4ef">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="homeButton" type="button" aria-label="The Truth">
+      <span class="brand-mark">
+        <img src="assets/favicon.png" alt="" aria-hidden="true">
+      </span>
+      <span>
+        <strong data-i18n="app.name">The Truth</strong>
+        <small data-i18n="app.tagline">No comforting lies.</small>
+      </span>
+    </button>
+
+    <nav class="top-actions" aria-label="Language">
+      <div class="language-switch" role="group" aria-label="Language">
+        <button class="chip active" type="button" data-lang="en">EN</button>
+        <button class="chip" type="button" data-lang="de">DE</button>
+      </div>
+      <button class="ghost-btn" id="historyButton" type="button" data-i18n="actions.history">Results</button>
+      <button class="ghost-btn" id="restartButton" type="button" data-i18n="actions.restart">Restart</button>
+    </nav>
+    <div class="progress-shell" aria-hidden="true">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="screen intro-screen active" data-screen="intro">
+      <div class="intro-layout">
+        <div class="intro-copy">
+          <p class="kicker" data-i18n="intro.kicker">Personality test for adults with self-awareness</p>
+          <h1 data-i18n="intro.title">Look in the mirror without the flattering lighting.</h1>
+          <p class="lede" data-i18n="intro.copy">Answer difficult questions honestly. The result will be useful, direct, and occasionally unpleasant.</p>
+          <div class="truth-strip" aria-label="Principles">
+            <span data-i18n="intro.strip1">Private</span>
+            <span data-i18n="intro.strip2">Unsentimental</span>
+            <span data-i18n="intro.strip3">Browser-only</span>
+          </div>
+          <button class="primary-btn resume-cta" id="resumeButton" type="button" data-i18n="actions.resume" hidden>Continue where I left off</button>
+        </div>
+
+        <div class="mode-panel" aria-labelledby="modeTitle">
+          <div class="panel-head">
+            <span class="eyebrow" data-i18n="mode.eyebrow">Choose your damage</span>
+            <h2 id="modeTitle" data-i18n="mode.title">How hard should the mirror hit?</h2>
+          </div>
+          <div class="mode-grid">
+            <button class="mode-card" type="button" data-mode="quick">
+              <span class="mode-meta" data-i18n="mode.quick.meta">Fast read</span>
+              <strong data-i18n="mode.quick.title">Quick Mode</strong>
+              <small data-i18n="mode.quick.copy">Fewer questions. Good signal. Less nuance.</small>
+              <span class="mode-time" data-i18n="mode.quick.time">3-5 min</span>
+            </button>
+            <button class="mode-card primary" type="button" data-mode="deep">
+              <span class="mode-meta" data-i18n="mode.deep.meta">Best accuracy</span>
+              <strong data-i18n="mode.deep.title">Deep Mode</strong>
+              <small data-i18n="mode.deep.copy">More uncomfortable. More personal. More precise.</small>
+              <span class="mode-time" data-i18n="mode.deep.time">8-12 min</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen quiz-screen" data-screen="quiz" aria-live="polite">
+      <div class="quiz-card">
+        <div class="quiz-head">
+          <div>
+            <span class="eyebrow" id="questionTheme">Self-image</span>
+            <p class="question-count" id="questionCount">1 / 16</p>
+          </div>
+          <span class="mode-pill" id="activeMode">Quick Mode</span>
+        </div>
+
+        <h2 id="questionText">Question</h2>
+        <p id="questionNote" class="question-note"></p>
+
+        <div class="quiz-footer">
+          <button class="ghost-btn" id="backButton" type="button" data-i18n="actions.back">Back</button>
+          <button class="ghost-btn" id="skipButton" type="button" data-i18n="actions.skip">Skip</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen results-screen" data-screen="results">
+      <div class="result-shell" id="resultCard">
+        <div class="result-hero">
+          <span class="eyebrow" data-i18n="results.eyebrow">Your blunt profile</span>
+          <h2 id="resultTitle">Result</h2>
+          <p id="resultSubtitle"></p>
+        </div>
+
+        <div class="result-grid">
+          <article class="verdict">
+            <h3 data-i18n="results.verdict">Verdict</h3>
+            <p id="resultVerdict"></p>
+          </article>
+          <article class="verdict">
+            <h3 data-i18n="results.blindspot">Blind spot</h3>
+            <p id="resultBlindspot"></p>
+          </article>
+        </div>
+
+        <div class="trait-panel">
+          <div class="trait-row" data-trait="ego"><span data-i18n="traits.ego">Ego</span><b></b><i></i></div>
+          <div class="trait-row" data-trait="empathy"><span data-i18n="traits.empathy">Empathy</span><b></b><i></i></div>
+          <div class="trait-row" data-trait="control"><span data-i18n="traits.control">Control</span><b></b><i></i></div>
+          <div class="trait-row" data-trait="avoidance"><span data-i18n="traits.avoidance">Avoidance</span><b></b><i></i></div>
+          <div class="trait-row" data-trait="volatility"><span data-i18n="traits.volatility">Volatility</span><b></b><i></i></div>
+          <div class="trait-row" data-trait="discipline"><span data-i18n="traits.discipline">Discipline</span><b></b><i></i></div>
+        </div>
+
+        <div class="result-meta">
+          <span id="resultModeLabel">Deep Mode</span>
+          <span id="resultDate"></span>
+          <span data-i18n="results.private">Generated locally</span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="primary-btn" id="savePngButton" type="button" data-i18n="actions.savePng">Save PNG</button>
+        <button class="secondary-btn" id="sharePngButton" type="button" data-i18n="actions.sharePng">Share PNG</button>
+        <button class="ghost-btn" id="retakeButton" type="button" data-i18n="actions.retake">Retake</button>
+      </div>
+    </section>
+  </main>
+
+  <aside class="history-drawer" id="historyDrawer" aria-hidden="true">
+    <div class="history-backdrop" id="historyBackdrop"></div>
+    <section class="history-panel" aria-labelledby="historyTitle">
+      <div class="history-head">
+        <div>
+          <span class="eyebrow" data-i18n="history.eyebrow">Archive</span>
+          <h2 id="historyTitle" data-i18n="history.title">Past results</h2>
+        </div>
+        <button class="ghost-btn" id="historyCloseButton" type="button" data-i18n="actions.close">Close</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </aside>
+
+  <canvas id="exportCanvas" width="1400" height="1800" hidden></canvas>
+  <script src="app.js"></script>
+</body>
+</html>

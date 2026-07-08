@@ -1,0 +1,255 @@
+{
+  "meta": { "title": "The Truth - Honest Personality Test" },
+  "app": { "name": "The Truth", "tagline": "No comforting lies." },
+  "intro": {
+    "kicker": "Honest personality test",
+    "title": "Find out what kind of person you really act like.",
+    "copy": "Answer uncomfortable questions about conflict, ego, fear, envy, control, ambition, and manipulation. The test looks for patterns and contradictions, then gives you a direct result that may be hard to hear.",
+    "strip1": "Private", "strip2": "Pattern-aware", "strip3": "PNG result"
+  },
+  "mode": {
+    "eyebrow": "Choose the intensity",
+    "title": "How hard should the mirror hit?",
+    "quick": { "meta": "Fast read", "title": "Quick Mode", "copy": "A sharp pass through the main pressure points.", "time": "4-6 min" },
+    "deep": { "meta": "Best accuracy", "title": "Deep Mode", "copy": "More scenarios, contradiction checks, and uncomfortable tradeoffs.", "time": "10-14 min" }
+  },
+  "scale": { "strongNo": "Strongly disagree", "no": "Disagree", "neutral": "Not sure", "yes": "Agree", "strongYes": "Strongly agree" },
+  "rank": { "help": "Put every option in order. First is most like you; last is least like you." },
+  "mostLeast": { "most": "Most true", "least": "Least true" },
+  "actions": { "restart": "Restart", "back": "Back", "skip": "Skip", "retake": "Retake", "savePng": "Save PNG", "sharePng": "Share PNG", "history": "Results", "close": "Close", "view": "View", "delete": "Delete", "resume": "Continue where I left off" },
+  "history": { "eyebrow": "Archive", "title": "Past results", "empty": "No finished results yet. Complete a test and it will appear here.", "shareUnavailable": "Sharing PNG files is not supported in this browser. Use Save PNG instead.", "copied": "PNG copied to clipboard." },
+  "traits": {
+    "ego": "Ego", "empathy": "Empathy", "control": "Control", "avoidance": "Avoidance", "volatility": "Volatility", "discipline": "Discipline",
+    "envy": "Envy", "mask": "Social Mask", "ambition": "Ambition", "manipulation": "Manipulation", "fear": "Fear"
+  },
+  "results": { "eyebrow": "Your blunt profile", "verdict": "Verdict", "blindspot": "Blind spot", "private": "Generated locally" },
+  "flags": {
+    "clean": "Your answer pattern was not perfectly clean, which is good. Perfectly clean people are usually editing.",
+    "desirable": "You answered with a noticeable need to look morally polished. That does not make you good; it may mean you know which costume wins approval.",
+    "contradiction": "Your answers contradict each other in a way that looks defensive. Either you lack self-knowledge, or you were trying to pass the test.",
+    "extreme": "You leaned into extreme answers. That can mean clarity, but it can also mean you prefer a dramatic self-story to a precise one.",
+    "evasive": "You avoided too many hard edges. The result is less flattering than your answers because vagueness is itself a personality signal.",
+    "ruthless": "You repeatedly chose efficiency, victory, or image over human cost. That is not honesty; that is a warning label."
+  },
+  "contradictions": [
+    { "a": "empathy", "aMin": 72, "b": "manipulation", "bMin": 66 },
+    { "a": "discipline", "aMin": 74, "b": "avoidance", "bMin": 66 },
+    { "a": "ego", "aMin": 74, "b": "mask", "bMin": 70 },
+    { "a": "control", "aMin": 75, "b": "fear", "bMin": 70 }
+  ],
+  "questions": [
+    {
+      "quick": true, "type": "scenario", "section": "Ego",
+      "text": "A friend calmly tells you about a real flaw you have. No one else is there, and they are not being cruel. What is your first reaction?",
+      "note": "The first impulse matters more than the polished response five minutes later.",
+      "options": [
+        { "id": "repair", "label": "Ask for an example and wait before defending myself.", "vector": { "ego": -2, "empathy": 2, "discipline": 1, "volatility": -1 } },
+        { "id": "counter", "label": "Start thinking about their flaws too.", "vector": { "ego": 2, "volatility": 1, "empathy": -1 }, "flags": { "ruthless": 0.4 } },
+        { "id": "perform", "label": "Agree nicely, then try to make sure they still like me.", "vector": { "mask": 2, "fear": 1, "ego": 1 }, "flags": { "desirable": 0.8 } },
+        { "id": "vanish", "label": "Pull away because the friendship now feels unsafe.", "vector": { "avoidance": 2, "fear": 2, "empathy": -0.5 } }
+      ]
+    },
+    {
+      "quick": true, "type": "mostLeast", "section": "Social Mask",
+      "text": "Pick the sentence that sounds most like your hidden rule, and the one that sounds least like you.",
+      "note": "Do not pick the sentence that sounds best. Pick the one that feels most true.",
+      "options": [
+        { "id": "seen", "label": "If I do not impress people, I feel easy to replace.", "vector": { "ego": 2, "mask": 2, "fear": 1 } },
+        { "id": "useful", "label": "I feel safer being useful than letting people really know me.", "vector": { "avoidance": 1.5, "fear": 2, "discipline": 0.5 } },
+        { "id": "kind", "label": "People are not tools, even when they make my life harder.", "vector": { "empathy": 2, "manipulation": -2, "control": -0.5 }, "flags": { "desirable": 0.4 } },
+        { "id": "win", "label": "Most people call it morality when they are just losing.", "vector": { "ego": 2, "manipulation": 2, "empathy": -2 }, "flags": { "ruthless": 1 } }
+      ]
+    },
+    {
+      "quick": true, "type": "rank", "section": "Fear",
+      "text": "Put these fears in order: what scares you most when someone gets close to you?",
+      "note": "The first answer is probably the fear that controls you most.",
+      "options": [
+        { "id": "ordinary", "label": "They find out I am more ordinary than I seem.", "vector": { "ego": 1.5, "mask": 2, "fear": 1 } },
+        { "id": "need", "label": "They see how much I need them.", "vector": { "fear": 2, "avoidance": 1.5 } },
+        { "id": "controlled", "label": "They can affect my time, mood, or choices.", "vector": { "control": 2, "fear": 1 } },
+        { "id": "bored", "label": "They get bored with the real me.", "vector": { "mask": 1.5, "volatility": 1, "fear": 1.5 } }
+      ]
+    },
+    {
+      "quick": true, "type": "choice", "section": "Manipulation",
+      "text": "Someone attacks you. You notice the exact thing you could say to hurt them back. What do you do?",
+      "note": "Knowing how to hurt someone and not doing it takes self-control.",
+      "options": [
+        { "id": "unused", "label": "I notice it and choose not to use it.", "vector": { "empathy": 2, "discipline": 1.5, "manipulation": -2 } },
+        { "id": "hint", "label": "I do not say it directly, but I let them feel that I could.", "vector": { "manipulation": 2, "control": 1.5, "empathy": -1.5 }, "flags": { "ruthless": 1 } },
+        { "id": "weapon", "label": "If they started it, I am allowed to use what works.", "vector": { "ego": 1.5, "manipulation": 2, "empathy": -2, "volatility": 1 }, "flags": { "ruthless": 1.2 } },
+        { "id": "freeze", "label": "I shut down and later replay what I should have said.", "vector": { "avoidance": 2, "fear": 1.5, "discipline": -1 } }
+      ]
+    },
+    {
+      "quick": true, "type": "scale", "section": "Discipline",
+      "text": "I keep small, boring promises even when nobody notices or praises me.",
+      "note": "This is about what you do when no one is watching.",
+      "vector": { "discipline": 2, "avoidance": -1, "mask": -0.5 }
+    },
+    {
+      "quick": true, "type": "scenario", "section": "Envy",
+      "text": "Someone at your level gets the praise you wanted. What is your honest first reaction?",
+      "note": "Your first reaction can be ugly. The question is whether you can name it.",
+      "options": [
+        { "id": "admire", "label": "I feel jealous, then look at what they did well.", "vector": { "envy": 0.5, "discipline": 1.5, "ego": -0.5 } },
+        { "id": "injury", "label": "It feels like evidence that I am being left behind.", "vector": { "envy": 2, "fear": 1, "volatility": 1 } },
+        { "id": "dismiss", "label": "I start listing why the recognition is shallow or political.", "vector": { "envy": 2, "ego": 1.5, "mask": 1 }, "flags": { "desirable": 0.3 } },
+        { "id": "nothing", "label": "Nothing. I am simply happy for them.", "vector": { "empathy": 1, "envy": -2 }, "flags": { "desirable": 1, "contradiction": 0.5 } }
+      ]
+    },
+    {
+      "quick": true, "type": "mostLeast", "section": "Self-Control",
+      "text": "When you feel trapped in an emotional argument, what do you usually do?",
+      "note": "Choose the reflex, not the ideal.",
+      "options": [
+        { "id": "cold", "label": "I get cold and choose my words to hurt.", "vector": { "control": 2, "empathy": -1, "volatility": -0.5, "manipulation": 1 } },
+        { "id": "flood", "label": "My feelings take over the whole situation.", "vector": { "volatility": 2, "control": -1, "discipline": -1 } },
+        { "id": "exit", "label": "I leave, delay, or go numb.", "vector": { "avoidance": 2, "fear": 1, "empathy": -0.5 } },
+        { "id": "repair", "label": "I say the hard truth without trying to punish them.", "vector": { "discipline": 2, "empathy": 2, "volatility": -1.5 }, "flags": { "desirable": 0.6 } }
+      ]
+    },
+    {
+      "quick": true, "type": "choice", "section": "Ambition",
+      "text": "Which sentence feels most true about your ambition?",
+      "note": "Ambition is not bad. This asks what you are willing to trade for it.",
+      "options": [
+        { "id": "craft", "label": "I want to become truly good at what I do, even when nobody sees the work.", "vector": { "ambition": 2, "discipline": 2, "mask": -1 } },
+        { "id": "status", "label": "I want the room to know I am not average.", "vector": { "ambition": 1.5, "ego": 2, "mask": 1.5 } },
+        { "id": "control", "label": "I want enough power that nobody can trap me again.", "vector": { "ambition": 1.5, "control": 2, "fear": 1.5 } },
+        { "id": "comfort", "label": "I say I want peace, but sometimes I use that to avoid effort.", "vector": { "avoidance": 2, "discipline": -2, "ambition": -1 }, "flags": { "evasive": 0.6 } }
+      ]
+    },
+    {
+      "quick": false, "type": "scenario", "section": "Empathy",
+      "text": "Someone says you hurt them, but you think they are overreacting. What do you do?",
+      "note": "This shows whether you can care even when you feel criticized.",
+      "options": [
+        { "id": "impact", "label": "I admit my action hurt them, even if I did not mean to, and ask what would help.", "vector": { "empathy": 2, "discipline": 1, "ego": -1 } },
+        { "id": "court", "label": "I argue about whether their reaction is fair.", "vector": { "ego": 1.5, "control": 1.5, "empathy": -1.5 } },
+        { "id": "placate", "label": "I apologize quickly so the discomfort ends.", "vector": { "avoidance": 1.5, "fear": 1, "empathy": 0.5 }, "flags": { "evasive": 0.5 } },
+        { "id": "resent", "label": "I go along with it, but secretly respect them less.", "vector": { "ego": 1.5, "empathy": -1, "mask": 1, "envy": 0.5 } }
+      ]
+    },
+    {
+      "quick": false, "type": "rank", "section": "Social Mask",
+      "text": "Rank the roles you play most often around other people.",
+      "note": "A role is not always a lie. It becomes a problem when you forget you are playing it.",
+      "options": [
+        { "id": "competent", "label": "The capable one who never needs help.", "vector": { "mask": 2, "fear": 1, "discipline": 0.5 } },
+        { "id": "kind", "label": "The nice one who never has ugly motives.", "vector": { "mask": 2, "fear": 0.5 }, "flags": { "desirable": 1 } },
+        { "id": "unbothered", "label": "The calm one who definitely was not hurt.", "vector": { "avoidance": 1.5, "mask": 2, "volatility": 0.5 } },
+        { "id": "special", "label": "The special one who thinks normal rules do not apply.", "vector": { "ego": 2, "mask": 1.5, "empathy": -1 } }
+      ]
+    },
+    {
+      "quick": false, "type": "scale", "section": "Contradiction Check",
+      "text": "I almost never feel the urge to manipulate people.",
+      "note": "If you strongly agree, the test will not automatically believe you.",
+      "vector": { "manipulation": -2, "mask": 1 },
+      "flags": { "desirable": 1 }
+    },
+    {
+      "quick": false, "type": "choice", "section": "Control",
+      "text": "A plan changes because someone else really needs something. What bothers you most?",
+      "note": "This asks what upsets you when your plan is interrupted.",
+      "options": [
+        { "id": "solve", "label": "The problem itself. I adapt and solve it.", "vector": { "discipline": 1.5, "control": -0.5, "empathy": 1 } },
+        { "id": "ignored", "label": "The feeling that my priorities stopped mattering.", "vector": { "ego": 1, "control": 1.5, "volatility": 1 } },
+        { "id": "mess", "label": "The loss of order. I hate when people make life messy.", "vector": { "control": 2, "empathy": -0.5, "fear": 0.5 } },
+        { "id": "debt", "label": "I remember who made things harder for me.", "vector": { "control": 1.5, "manipulation": 1, "empathy": -1 }, "flags": { "ruthless": 0.6 } }
+      ]
+    },
+    {
+      "quick": false, "type": "mostLeast", "section": "Discipline",
+      "text": "Why do you leave some important things unfinished?",
+      "note": "Do not pick the inspiring answer. Pick the true one.",
+      "options": [
+        { "id": "novelty", "label": "I lose interest when the work no longer makes me feel special.", "vector": { "ego": 1.5, "avoidance": 1.5, "discipline": -1.5 } },
+        { "id": "fear", "label": "I would rather imagine my potential than risk proving I am average.", "vector": { "fear": 2, "mask": 1.5, "avoidance": 1.5 } },
+        { "id": "chaos", "label": "My emotions often knock me off track.", "vector": { "volatility": 2, "discipline": -2 } },
+        { "id": "finish", "label": "I finish boring work because ideas mean little without action.", "vector": { "discipline": 2, "mask": -1, "avoidance": -1 }, "flags": { "desirable": 0.5 } }
+      ]
+    },
+    {
+      "quick": false, "type": "scenario", "section": "Fear",
+      "text": "Someone you love is disappointed in you. They do not quickly comfort you or say it is okay. What do you do?",
+      "note": "The silence after disappointment shows a lot.",
+      "options": [
+        { "id": "listen", "label": "I listen, calm myself, and ask what they need now.", "vector": { "empathy": 2, "discipline": 1.5, "fear": -0.5 }, "flags": { "desirable": 0.5 } },
+        { "id": "panic", "label": "I panic and try to make them see me positively again.", "vector": { "fear": 2, "mask": 1.5, "control": 1 } },
+        { "id": "punish", "label": "I become cold so they feel bad for judging me.", "vector": { "ego": 1.5, "manipulation": 1.5, "empathy": -1.5 }, "flags": { "ruthless": 1 } },
+        { "id": "withdraw", "label": "I pull away and tell myself I am giving them space.", "vector": { "avoidance": 2, "fear": 1, "empathy": -0.5 } }
+      ]
+    },
+    {
+      "quick": false, "type": "scale", "section": "Contradiction Check",
+      "text": "I am almost always honest with myself about the worst reasons behind my actions.",
+      "note": "Almost always is a strong claim.",
+      "vector": { "discipline": 1, "ego": -1, "mask": -1 },
+      "flags": { "desirable": 1 }
+    },
+    {
+      "quick": false, "type": "rank", "section": "Manipulation",
+      "text": "Rank the methods you are most tempted to use when you want someone to agree with you.",
+      "note": "Tempted does not mean proud.",
+      "options": [
+        { "id": "logic", "label": "Use so much logic that they feel stupid.", "vector": { "control": 1.5, "ego": 1, "empathy": -1 } },
+        { "id": "guilt", "label": "Make them feel selfish for saying no.", "vector": { "manipulation": 2, "fear": 0.5, "empathy": -1.5 }, "flags": { "ruthless": 0.7 } },
+        { "id": "withdraw", "label": "Pull away emotionally until they come back to me.", "vector": { "manipulation": 1.5, "avoidance": 1.5, "empathy": -1 }, "flags": { "ruthless": 0.6 } },
+        { "id": "ask", "label": "Ask directly and accept a no.", "vector": { "discipline": 1.5, "empathy": 1.5, "control": -1.5 } }
+      ]
+    },
+    {
+      "quick": false, "type": "choice", "section": "Self-Control",
+      "text": "Which failure would make you feel most ashamed?",
+      "note": "Shame often shows what matters to you most.",
+      "options": [
+        { "id": "weak", "label": "Looking weak.", "vector": { "ego": 1.5, "mask": 1.5, "fear": 1 } },
+        { "id": "average", "label": "Being average.", "vector": { "ego": 2, "ambition": 1.5, "envy": 1 } },
+        { "id": "cruel", "label": "Realizing I was cruel and did not notice.", "vector": { "empathy": 2, "discipline": 1, "ego": -1 } },
+        { "id": "dependent", "label": "Needing someone more than they need me.", "vector": { "fear": 2, "avoidance": 1.5, "control": 1 } }
+      ]
+    },
+    {
+      "quick": false, "type": "scenario", "section": "Ambition",
+      "text": "You can win something important, but someone else quietly gets hurt by it. What do you do?",
+      "note": "Nobody will know. That is the point.",
+      "options": [
+        { "id": "refuse", "label": "I refuse. I do not want a win that secretly hurts someone.", "vector": { "empathy": 2, "discipline": 1.5, "manipulation": -1.5 }, "flags": { "desirable": 0.4 } },
+        { "id": "rationalize", "label": "I justify it if the result matters enough.", "vector": { "ambition": 2, "manipulation": 1.5, "empathy": -1.5 }, "flags": { "ruthless": 1 } },
+        { "id": "compensate", "label": "I take the win and try to make it up to them later.", "vector": { "ambition": 1.5, "control": 1, "empathy": -0.5, "mask": 0.5 } },
+        { "id": "enjoy", "label": "If they were careless enough to be used, that is part of the game.", "vector": { "ego": 2, "manipulation": 2, "empathy": -2 }, "flags": { "ruthless": 1.5 } }
+      ]
+    },
+    {
+      "quick": false, "type": "scale", "section": "Contradiction Check",
+      "text": "People close to me would say it is easy to tell me when I did something wrong.",
+      "note": "Think of the people who have actually tried.",
+      "vector": { "empathy": 1.5, "discipline": 1, "ego": -1, "volatility": -1 },
+      "flags": { "desirable": 0.5 }
+    },
+    {
+      "quick": false, "type": "mostLeast", "section": "Final Exposure",
+      "text": "Where do you think your answers may be less honest?",
+      "note": "Being honest here matters.",
+      "options": [
+        { "id": "nice", "label": "I made myself sound kinder than I really am.", "vector": { "mask": 1.5, "ego": 0.5 }, "flags": { "desirable": 1 } },
+        { "id": "tough", "label": "I made myself sound tougher than I really am.", "vector": { "mask": 1, "fear": 1.5, "ego": 1 } },
+        { "id": "detached", "label": "I hid how much I need people by acting independent.", "vector": { "avoidance": 1.5, "fear": 1.5 } },
+        { "id": "nothing", "label": "Nowhere. I was basically objective.", "vector": { "ego": 1.5, "mask": 1.5 }, "flags": { "desirable": 1, "contradiction": 1 } }
+      ]
+    }
+  ],
+  "profiles": [
+    { "title": "You Are a Disgusting Narcissist", "subtitle": "You perform competence and expect admiration as payment.", "verdict": "You get results, but you turn nearby people into audience, staff, or obstacles. You want respect, but you often demand worship. Your charm works because it is useful, not because it is harmless.", "blindspot": "You think being impressive gives you a pass on basic emotional responsibility.", "target": { "ego": 86, "empathy": 25, "control": 70, "avoidance": 42, "volatility": 48, "discipline": 68, "envy": 62, "mask": 78, "ambition": 82, "manipulation": 64, "fear": 54 } },
+    { "title": "You Are a Cowardly Manipulator", "subtitle": "You punish people without admitting you are punishing them.", "verdict": "You avoid direct conflict, then use silence, guilt, timing, and plausible denial to control the room. You act wounded while making other people carry the pressure you refuse to name.", "blindspot": "You think you are not aggressive because you stay calm.", "target": { "ego": 60, "empathy": 38, "control": 72, "avoidance": 82, "volatility": 54, "discipline": 36, "envy": 52, "mask": 78, "ambition": 48, "manipulation": 82, "fear": 70 } },
+    { "title": "You Are an Emotional Tyrant", "subtitle": "When you are hurt, everyone else gets sentenced.", "verdict": "Your mood becomes the truth, your pain becomes the law, and people near you have to manage the blast radius. You call it honesty, but often it is just uncontrolled force.", "blindspot": "You confuse strong feelings with being right.", "target": { "ego": 58, "empathy": 45, "control": 46, "avoidance": 34, "volatility": 90, "discipline": 28, "envy": 66, "mask": 45, "ambition": 48, "manipulation": 48, "fear": 72 } },
+    { "title": "You Are a Spineless Avoider", "subtitle": "You call avoidance peace because it sounds cleaner.", "verdict": "You leave, delay, go vague, or emotionally vanish when things get uncomfortable. It may look mature from a distance, but up close it makes other people carry the uncertainty you refuse to face.", "blindspot": "You treat discomfort as proof you should leave instead of proof you should show up.", "target": { "ego": 44, "empathy": 44, "control": 38, "avoidance": 90, "volatility": 30, "discipline": 38, "envy": 38, "mask": 62, "ambition": 34, "manipulation": 42, "fear": 78 } },
+    { "title": "You Are a Control Freak", "subtitle": "You solve problems while missing the person inside them.", "verdict": "You are useful, organized, and hard to relax around. People may trust your execution, but they hide softer truths from you because your standards feel like a court date.", "blindspot": "You confuse control with care because control sometimes gets results.", "target": { "ego": 55, "empathy": 34, "control": 90, "avoidance": 44, "volatility": 22, "discipline": 86, "envy": 36, "mask": 55, "ambition": 72, "manipulation": 54, "fear": 46 } },
+    { "title": "You Are a Charming Mess", "subtitle": "Charm carries you until boredom exposes you.", "verdict": "People like you fast and get tired slowly. You sell potential, warmth, and intensity, then lose discipline when the work stops making you feel special.", "blindspot": "You use charm to get forgiven for patterns you have not changed.", "target": { "ego": 62, "empathy": 64, "control": 34, "avoidance": 66, "volatility": 76, "discipline": 22, "envy": 58, "mask": 68, "ambition": 58, "manipulation": 50, "fear": 66 } },
+    { "title": "You Are Brutally Decent", "subtitle": "Direct, responsible, and still capable of being harsh.", "verdict": "You can tell the truth without turning it into a weapon, and you usually take responsibility without performing martyrdom. You are not harmless, but your defenses are not driving the whole car.", "blindspot": "Your standards can turn into quiet contempt for people who are still learning the basics.", "target": { "ego": 36, "empathy": 80, "control": 42, "avoidance": 24, "volatility": 28, "discipline": 84, "envy": 32, "mask": 28, "ambition": 62, "manipulation": 20, "fear": 36 } },
+    { "title": "You Are a Needy People-Pleaser", "subtitle": "Your niceness often has a hidden invoice.", "verdict": "You read people well, then use that skill to manage them instead of telling the truth. Some of your help is a trade: need me, approve of me, do not leave me.", "blindspot": "You call it empathy when it is fear wearing good manners.", "target": { "ego": 34, "empathy": 76, "control": 58, "avoidance": 70, "volatility": 62, "discipline": 42, "envy": 42, "mask": 82, "ambition": 38, "manipulation": 50, "fear": 86 } }
+  ]
+}

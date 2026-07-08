@@ -1,0 +1,237 @@
+{
+  "meta": { "title": "The Truth - Ehrlicher Persönlichkeitstest" },
+  "app": { "name": "The Truth", "tagline": "Keine tröstenden Lügen." },
+  "intro": {
+    "kicker": "Ehrlicher Persönlichkeitstest",
+    "title": "Finde heraus, wie du dich wirklich verhältst.",
+    "copy": "Beantworte unbequeme Fragen zu Konflikt, Ego, Angst, Neid, Kontrolle, Ehrgeiz und Manipulation. Der Test erkennt Muster und Widersprüche und gibt dir am Ende ein direktes Ergebnis, das auch unangenehm sein kann.",
+    "strip1": "Privat", "strip2": "Musterbewusst", "strip3": "PNG-Ergebnis"
+  },
+  "mode": {
+    "eyebrow": "Wähle die Intensität",
+    "title": "Wie hart soll der Spiegel treffen?",
+    "quick": { "meta": "Schnelle Einschätzung", "title": "Quick Mode", "copy": "Ein scharfer Durchgang durch die wichtigsten Druckpunkte.", "time": "4-6 Min." },
+    "deep": { "meta": "Beste Genauigkeit", "title": "Deep Mode", "copy": "Mehr Szenarien, Widerspruchschecks und unbequeme Entscheidungen.", "time": "10-14 Min." }
+  },
+  "scale": { "strongNo": "Gar nicht", "no": "Eher nicht", "neutral": "Unsicher", "yes": "Eher ja", "strongYes": "Voll und ganz" },
+  "rank": { "help": "Sortiere alle Antworten. Platz 1 passt am besten zu dir; der letzte Platz am wenigsten." },
+  "mostLeast": { "most": "Passt am meisten", "least": "Passt am wenigsten" },
+  "actions": { "restart": "Neustart", "back": "Zurück", "skip": "Überspringen", "retake": "Neu machen", "savePng": "PNG speichern", "sharePng": "PNG teilen", "history": "Ergebnisse", "close": "Schließen", "view": "Ansehen", "delete": "Löschen", "resume": "Dort weitermachen" },
+  "history": { "eyebrow": "Archiv", "title": "Frühere Ergebnisse", "empty": "Noch keine fertigen Ergebnisse. Schließe einen Test ab, dann erscheint er hier.", "shareUnavailable": "PNG-Teilen wird in diesem Browser nicht unterstützt. Nutze stattdessen PNG speichern.", "copied": "PNG wurde in die Zwischenablage kopiert." },
+  "traits": {
+    "ego": "Ego", "empathy": "Empathie", "control": "Kontrolle", "avoidance": "Vermeidung", "volatility": "Reaktivität", "discipline": "Disziplin",
+    "envy": "Neid", "mask": "Soziale Maske", "ambition": "Ehrgeiz", "manipulation": "Manipulation", "fear": "Angst"
+  },
+  "results": { "eyebrow": "Dein ungeschöntes Profil", "verdict": "Urteil", "blindspot": "Blinder Fleck", "private": "Lokal erzeugt" },
+  "flags": {
+    "clean": "Dein Antwortmuster war nicht perfekt sauber. Gut so. Perfekt saubere Menschen bearbeiten meistens.",
+    "desirable": "Du hast auffällig versucht, moralisch poliert zu wirken. Das macht dich nicht gut; es kann heißen, dass du weißt, welches Kostüm Applaus bekommt.",
+    "contradiction": "Deine Antworten widersprechen sich auf eine defensive Art. Entweder kennst du dich schlecht, oder du wolltest den Test bestehen.",
+    "extreme": "Du hast oft extreme Antworten gewählt. Das kann Klarheit bedeuten, aber auch eine dramatische Selbstgeschichte statt Präzision.",
+    "evasive": "Du bist zu vielen harten Kanten ausgewichen. Das Ergebnis ist weniger schmeichelhaft als deine Antworten, weil Unschärfe selbst ein Signal ist.",
+    "ruthless": "Du hast wiederholt Effizienz, Sieg oder Image über menschliche Kosten gestellt. Das ist keine Ehrlichkeit; das ist ein Warnetikett."
+  },
+  "contradictions": [
+    { "a": "empathy", "aMin": 72, "b": "manipulation", "bMin": 66 },
+    { "a": "discipline", "aMin": 74, "b": "avoidance", "bMin": 66 },
+    { "a": "ego", "aMin": 74, "b": "mask", "bMin": 70 },
+    { "a": "control", "aMin": 75, "b": "fear", "bMin": 70 }
+  ],
+  "questions": [
+    {
+      "quick": true, "type": "scenario", "section": "Ego",
+      "text": "Ein Freund sagt dir ruhig, was du wirklich falsch machst. Niemand anderes ist dabei. Er ist nicht gemein. Was machst du zuerst?",
+      "note": "Der erste Impuls zählt mehr als die reife Antwort fünf Minuten später.",
+      "options": [
+        { "id": "repair", "label": "Ich frage nach einem Beispiel und warte kurz, bevor ich mich verteidige.", "vector": { "ego": -2, "empathy": 2, "discipline": 1, "volatility": -1 } },
+        { "id": "counter", "label": "Ich denke sofort daran, was an ihm auch falsch ist.", "vector": { "ego": 2, "volatility": 1, "empathy": -1 }, "flags": { "ruthless": 0.4 } },
+        { "id": "perform", "label": "Ich stimme nett zu und versuche dann, dass er weiter gut von mir denkt.", "vector": { "mask": 2, "fear": 1, "ego": 1 }, "flags": { "desirable": 0.8 } },
+        { "id": "vanish", "label": "Ich ziehe mich zurück, weil sich die Freundschaft plötzlich unsicher anfühlt.", "vector": { "avoidance": 2, "fear": 2, "empathy": -0.5 } }
+      ]
+    },
+    {
+      "quick": true, "type": "mostLeast", "section": "Soziale Maske",
+      "text": "Wähle den Satz, der am besten zu deiner inneren Regel passt, und den, der am wenigsten zu dir passt.",
+      "note": "Wähle nicht den Satz, der am besten klingt. Wähle den ehrlichsten.",
+      "options": [
+        { "id": "seen", "label": "Wenn ich niemanden beeindrucke, fühle ich mich ersetzbar.", "vector": { "ego": 2, "mask": 2, "fear": 1 } },
+        { "id": "useful", "label": "Ich fühle mich sicherer, wenn ich nützlich bin, als wenn mich jemand wirklich kennt.", "vector": { "avoidance": 1.5, "fear": 2, "discipline": 0.5 } },
+        { "id": "kind", "label": "Menschen sind keine Werkzeuge, auch wenn sie anstrengend sind.", "vector": { "empathy": 2, "manipulation": -2, "control": -0.5 }, "flags": { "desirable": 0.4 } },
+        { "id": "win", "label": "Viele nennen etwas Moral, wenn sie eigentlich nur verlieren.", "vector": { "ego": 2, "manipulation": 2, "empathy": -2 }, "flags": { "ruthless": 1 } }
+      ]
+    },
+    {
+      "quick": true, "type": "rank", "section": "Angst",
+      "text": "Sortiere diese Ängste: Was macht dir am meisten Angst, wenn dir jemand nahekommt?",
+      "note": "Die erste Antwort ist wahrscheinlich die Angst, die dich am stärksten steuert.",
+      "options": [
+        { "id": "ordinary", "label": "Die Person merkt, dass ich gewöhnlicher bin, als ich wirke.", "vector": { "ego": 1.5, "mask": 2, "fear": 1 } },
+        { "id": "need", "label": "Sie sieht, wie sehr ich sie brauche.", "vector": { "fear": 2, "avoidance": 1.5 } },
+        { "id": "controlled", "label": "Sie kann meine Zeit, Stimmung oder Entscheidungen beeinflussen.", "vector": { "control": 2, "fear": 1 } },
+        { "id": "bored", "label": "Sie langweilt sich mit meinem echten Ich.", "vector": { "mask": 1.5, "volatility": 1, "fear": 1.5 } }
+      ]
+    },
+    {
+      "quick": true, "type": "choice", "section": "Manipulation",
+      "text": "Jemand greift dich an. Du merkst genau, womit du ihn verletzen könntest. Was machst du?",
+      "note": "Zu wissen, wie man jemanden verletzen kann, und es nicht zu tun, braucht Selbstkontrolle.",
+      "options": [
+        { "id": "unused", "label": "Ich merke es und entscheide mich, es nicht zu benutzen.", "vector": { "empathy": 2, "discipline": 1.5, "manipulation": -2 } },
+        { "id": "hint", "label": "Ich sage es nicht direkt, aber ich lasse spüren, dass ich könnte.", "vector": { "manipulation": 2, "control": 1.5, "empathy": -1.5 }, "flags": { "ruthless": 1 } },
+        { "id": "weapon", "label": "Wenn die Person angefangen hat, darf ich benutzen, was wirkt.", "vector": { "ego": 1.5, "manipulation": 2, "empathy": -2, "volatility": 1 }, "flags": { "ruthless": 1.2 } },
+        { "id": "freeze", "label": "Ich mache dicht und denke später daran, was ich hätte sagen sollen.", "vector": { "avoidance": 2, "fear": 1.5, "discipline": -1 } }
+      ]
+    },
+    {
+      "quick": true, "type": "scale", "section": "Disziplin",
+      "text": "Ich halte auch kleine, langweilige Versprechen, wenn niemand es merkt oder mich lobt.",
+      "note": "Es geht darum, was du tust, wenn niemand zuschaut.",
+      "vector": { "discipline": 2, "avoidance": -1, "mask": -0.5 }
+    },
+    {
+      "quick": true, "type": "scenario", "section": "Neid",
+      "text": "Jemand, der ungefähr so weit ist wie du, bekommt das Lob, das du wolltest. Was ist deine erste ehrliche Reaktion?",
+      "note": "Die erste Reaktion darf hässlich sein. Die Frage ist, ob du sie benennen kannst.",
+      "options": [
+        { "id": "admire", "label": "Ich bin kurz neidisch und schaue dann, was die Person gut gemacht hat.", "vector": { "envy": 0.5, "discipline": 1.5, "ego": -0.5 } },
+        { "id": "injury", "label": "Es fühlt sich an, als würde ich zurückfallen.", "vector": { "envy": 2, "fear": 1, "volatility": 1 } },
+        { "id": "dismiss", "label": "Ich denke mir Gründe aus, warum das Lob nicht wirklich verdient ist.", "vector": { "envy": 2, "ego": 1.5, "mask": 1 }, "flags": { "desirable": 0.3 } },
+        { "id": "nothing", "label": "Nichts. Ich freue mich einfach für die Person.", "vector": { "empathy": 1, "envy": -2 }, "flags": { "desirable": 1, "contradiction": 0.5 } }
+      ]
+    },
+    {
+      "quick": true, "type": "mostLeast", "section": "Selbstkontrolle",
+      "text": "Was machst du meistens, wenn du dich in einem Streit emotional in die Enge gedrückt fühlst?",
+      "note": "Wähle den Reflex, nicht das Ideal.",
+      "options": [
+        { "id": "cold", "label": "Ich werde kalt und wähle meine Worte so, dass sie treffen.", "vector": { "control": 2, "empathy": -1, "volatility": -0.5, "manipulation": 1 } },
+        { "id": "flood", "label": "Meine Gefühle übernehmen die ganze Situation.", "vector": { "volatility": 2, "control": -1, "discipline": -1 } },
+        { "id": "exit", "label": "Ich gehe weg, zögere alles hinaus oder fühle nichts mehr.", "vector": { "avoidance": 2, "fear": 1, "empathy": -0.5 } },
+        { "id": "repair", "label": "Ich sage die harte Wahrheit, ohne die Person bestrafen zu wollen.", "vector": { "discipline": 2, "empathy": 2, "volatility": -1.5 }, "flags": { "desirable": 0.6 } }
+      ]
+    },
+    {
+      "quick": true, "type": "choice", "section": "Ehrgeiz",
+      "text": "Welcher Satz passt am besten zu deinem Ehrgeiz?",
+      "note": "Ehrgeiz ist nicht schlecht. Hier geht es darum, was du dafür opferst.",
+      "options": [
+        { "id": "craft", "label": "Ich will wirklich gut werden, auch wenn niemand die Arbeit sieht.", "vector": { "ambition": 2, "discipline": 2, "mask": -1 } },
+        { "id": "status", "label": "Ich will, dass andere merken, dass ich nicht durchschnittlich bin.", "vector": { "ambition": 1.5, "ego": 2, "mask": 1.5 } },
+        { "id": "control", "label": "Ich will genug Macht, damit mich niemand mehr unter Druck setzen kann.", "vector": { "ambition": 1.5, "control": 2, "fear": 1.5 } },
+        { "id": "comfort", "label": "Ich sage, dass ich Ruhe will, aber manchmal vermeide ich damit nur Anstrengung.", "vector": { "avoidance": 2, "discipline": -2, "ambition": -1 }, "flags": { "evasive": 0.6 } }
+      ]
+    },
+    {
+      "quick": false, "type": "scenario", "section": "Empathie",
+      "text": "Jemand sagt, dass du ihn verletzt hast. Du findest, die Person übertreibt. Was machst du?",
+      "note": "Hier zeigt sich, ob du Rücksicht nehmen kannst, obwohl du dich kritisiert fühlst.",
+      "options": [
+        { "id": "impact", "label": "Ich erkenne an, dass es wehgetan hat, auch wenn ich es nicht so gemeint habe, und frage, was helfen würde.", "vector": { "empathy": 2, "discipline": 1, "ego": -1 } },
+        { "id": "court", "label": "Ich diskutiere darüber, ob die Reaktion fair ist.", "vector": { "ego": 1.5, "control": 1.5, "empathy": -1.5 } },
+        { "id": "placate", "label": "Ich entschuldige mich schnell, damit das unangenehme Gefühl weg ist.", "vector": { "avoidance": 1.5, "fear": 1, "empathy": 0.5 }, "flags": { "evasive": 0.5 } },
+        { "id": "resent", "label": "Ich mache mit, aber insgeheim respektiere ich die Person weniger.", "vector": { "ego": 1.5, "empathy": -1, "mask": 1, "envy": 0.5 } }
+      ]
+    },
+    {
+      "quick": false, "type": "rank", "section": "Soziale Maske",
+      "text": "Sortiere die Rollen, die du vor anderen am häufigsten spielst.",
+      "note": "Eine Rolle ist nicht immer eine Lüge. Sie wird erst gefährlich, wenn du vergisst, dass du sie spielst.",
+      "options": [
+        { "id": "competent", "label": "Die fähige Person, die nie Hilfe braucht.", "vector": { "mask": 2, "fear": 1, "discipline": 0.5 } },
+        { "id": "kind", "label": "Die nette Person, die nie schlechte Motive hat.", "vector": { "mask": 2, "fear": 0.5 }, "flags": { "desirable": 1 } },
+        { "id": "unbothered", "label": "Die ruhige Person, die angeblich nicht verletzt wurde.", "vector": { "avoidance": 1.5, "mask": 2, "volatility": 0.5 } },
+        { "id": "special", "label": "Die besondere Person, für die normale Regeln nicht gelten.", "vector": { "ego": 2, "mask": 1.5, "empathy": -1 } }
+      ]
+    },
+    { "quick": false, "type": "scale", "section": "Widerspruchscheck", "text": "Ich habe fast nie den Drang, andere Menschen zu manipulieren.", "note": "Wenn du voll zustimmst, glaubt der Test dir nicht automatisch.", "vector": { "manipulation": -2, "mask": 1 }, "flags": { "desirable": 1 } },
+    {
+      "quick": false, "type": "choice", "section": "Kontrolle",
+      "text": "Ein Plan ändert sich, weil jemand anderes wirklich etwas braucht. Was stört dich am meisten?",
+      "note": "Es geht darum, was dich stört, wenn dein Plan unterbrochen wird.",
+      "options": [
+        { "id": "solve", "label": "Das Problem selbst. Ich passe mich an und löse es.", "vector": { "discipline": 1.5, "control": -0.5, "empathy": 1 } },
+        { "id": "ignored", "label": "Das Gefühl, dass meine Prioritäten plötzlich egal sind.", "vector": { "ego": 1, "control": 1.5, "volatility": 1 } },
+        { "id": "mess", "label": "Dass die Ordnung kaputtgeht. Ich hasse es, wenn Menschen Chaos machen.", "vector": { "control": 2, "empathy": -0.5, "fear": 0.5 } },
+        { "id": "debt", "label": "Ich merke mir, wer mir das Leben schwer gemacht hat.", "vector": { "control": 1.5, "manipulation": 1, "empathy": -1 }, "flags": { "ruthless": 0.6 } }
+      ]
+    },
+    {
+      "quick": false, "type": "mostLeast", "section": "Disziplin",
+      "text": "Warum lässt du wichtige Dinge manchmal unfertig?",
+      "note": "Wähle nicht die schöne Antwort. Wähle die ehrliche.",
+      "options": [
+        { "id": "novelty", "label": "Ich verliere Interesse, wenn mich die Arbeit nicht mehr besonders fühlen lässt.", "vector": { "ego": 1.5, "avoidance": 1.5, "discipline": -1.5 } },
+        { "id": "fear", "label": "Ich stelle mir lieber vor, was ich könnte, als zu riskieren, nur durchschnittlich zu sein.", "vector": { "fear": 2, "mask": 1.5, "avoidance": 1.5 } },
+        { "id": "chaos", "label": "Meine Gefühle werfen mich oft aus der Bahn.", "vector": { "volatility": 2, "discipline": -2 } },
+        { "id": "finish", "label": "Ich beende auch langweilige Arbeit, weil Ideen ohne Taten wenig wert sind.", "vector": { "discipline": 2, "mask": -1, "avoidance": -1 }, "flags": { "desirable": 0.5 } }
+      ]
+    },
+    {
+      "quick": false, "type": "scenario", "section": "Angst",
+      "text": "Jemand, den du liebst, ist enttäuscht von dir. Die Person beruhigt dich nicht sofort und sagt nicht gleich, dass alles okay ist. Was machst du?",
+      "note": "Die Stille nach Enttäuschung zeigt viel.",
+      "options": [
+        { "id": "listen", "label": "Ich höre zu, beruhige mich und frage, was die Person jetzt braucht.", "vector": { "empathy": 2, "discipline": 1.5, "fear": -0.5 }, "flags": { "desirable": 0.5 } },
+        { "id": "panic", "label": "Ich bekomme Panik und versuche sofort, dass die Person wieder gut von mir denkt.", "vector": { "fear": 2, "mask": 1.5, "control": 1 } },
+        { "id": "punish", "label": "Ich werde kalt, damit die Person sich für ihr Urteil schlecht fühlt.", "vector": { "ego": 1.5, "manipulation": 1.5, "empathy": -1.5 }, "flags": { "ruthless": 1 } },
+        { "id": "withdraw", "label": "Ich ziehe mich zurück und sage mir, dass ich der Person Raum gebe.", "vector": { "avoidance": 2, "fear": 1, "empathy": -0.5 } }
+      ]
+    },
+    { "quick": false, "type": "scale", "section": "Widerspruchscheck", "text": "Ich bin fast immer ehrlich zu mir selbst, auch wenn meine Gründe schlecht aussehen.", "note": "Fast immer ist eine starke Behauptung.", "vector": { "discipline": 1, "ego": -1, "mask": -1 }, "flags": { "desirable": 1 } },
+    {
+      "quick": false, "type": "rank", "section": "Manipulation",
+      "text": "Sortiere die Methoden, die du am ehesten nutzt, wenn jemand dir zustimmen soll.",
+      "note": "Versucht sein heißt nicht, stolz darauf zu sein.",
+      "options": [
+        { "id": "logic", "label": "Ich benutze so viel Logik, dass die Person sich dumm fühlt.", "vector": { "control": 1.5, "ego": 1, "empathy": -1 } },
+        { "id": "guilt", "label": "Ich gebe ihr das Gefühl, egoistisch zu sein, wenn sie Nein sagt.", "vector": { "manipulation": 2, "fear": 0.5, "empathy": -1.5 }, "flags": { "ruthless": 0.7 } },
+        { "id": "withdraw", "label": "Ich werde weniger warm, bis sie wieder zu mir kommt.", "vector": { "manipulation": 1.5, "avoidance": 1.5, "empathy": -1 }, "flags": { "ruthless": 0.6 } },
+        { "id": "ask", "label": "Ich frage direkt und halte ein Nein aus.", "vector": { "discipline": 1.5, "empathy": 1.5, "control": -1.5 } }
+      ]
+    },
+    {
+      "quick": false, "type": "choice", "section": "Selbstkontrolle",
+      "text": "Was würde dich am meisten beschämen?",
+      "note": "Scham zeigt oft, was dir am wichtigsten ist.",
+      "options": [
+        { "id": "weak", "label": "Schwach auszusehen.", "vector": { "ego": 1.5, "mask": 1.5, "fear": 1 } },
+        { "id": "average", "label": "Durchschnittlich zu sein.", "vector": { "ego": 2, "ambition": 1.5, "envy": 1 } },
+        { "id": "cruel", "label": "Zu merken, dass ich grausam war und es nicht bemerkt habe.", "vector": { "empathy": 2, "discipline": 1, "ego": -1 } },
+        { "id": "dependent", "label": "Jemanden mehr zu brauchen, als diese Person mich braucht.", "vector": { "fear": 2, "avoidance": 1.5, "control": 1 } }
+      ]
+    },
+    {
+      "quick": false, "type": "scenario", "section": "Ehrgeiz",
+      "text": "Du kannst etwas Wichtiges gewinnen, aber jemand anderes wird dadurch heimlich verletzt. Was machst du?",
+      "note": "Niemand wird es wissen. Genau darum geht es.",
+      "options": [
+        { "id": "refuse", "label": "Ich lehne ab. Ich will keinen Gewinn, der jemandem heimlich schadet.", "vector": { "empathy": 2, "discipline": 1.5, "manipulation": -1.5 }, "flags": { "desirable": 0.4 } },
+        { "id": "rationalize", "label": "Ich rede es mir schön, wenn das Ergebnis wichtig genug ist.", "vector": { "ambition": 2, "manipulation": 1.5, "empathy": -1.5 }, "flags": { "ruthless": 1 } },
+        { "id": "compensate", "label": "Ich nehme den Gewinn und versuche später, es wiedergutzumachen.", "vector": { "ambition": 1.5, "control": 1, "empathy": -0.5, "mask": 0.5 } },
+        { "id": "enjoy", "label": "Wenn jemand unachtsam genug ist, benutzt zu werden, gehört das zum Spiel.", "vector": { "ego": 2, "manipulation": 2, "empathy": -2 }, "flags": { "ruthless": 1.5 } }
+      ]
+    },
+    { "quick": false, "type": "scale", "section": "Widerspruchscheck", "text": "Menschen, die mir nah sind, würden sagen: Man kann mir leicht sagen, dass ich etwas falsch gemacht habe.", "note": "Denk an die Menschen, die es wirklich versucht haben.", "vector": { "empathy": 1.5, "discipline": 1, "ego": -1, "volatility": -1 }, "flags": { "desirable": 0.5 } },
+    {
+      "quick": false, "type": "mostLeast", "section": "Letzte Entblößung",
+      "text": "Wo waren deine Antworten vielleicht nicht ganz ehrlich?",
+      "note": "Hier ehrlich zu sein zählt.",
+      "options": [
+        { "id": "nice", "label": "Ich habe mich freundlicher dargestellt, als ich wirklich bin.", "vector": { "mask": 1.5, "ego": 0.5 }, "flags": { "desirable": 1 } },
+        { "id": "tough", "label": "Ich habe mich härter dargestellt, als ich wirklich bin.", "vector": { "mask": 1, "fear": 1.5, "ego": 1 } },
+        { "id": "detached", "label": "Ich habe versteckt, wie sehr ich andere Menschen brauche.", "vector": { "avoidance": 1.5, "fear": 1.5 } },
+        { "id": "nothing", "label": "Nirgends. Ich war im Grunde objektiv.", "vector": { "ego": 1.5, "mask": 1.5 }, "flags": { "desirable": 1, "contradiction": 1 } }
+      ]
+    }
+  ],
+  "profiles": [
+    { "title": "Du bist ein ekelhafter Narzisst", "subtitle": "Du spielst Kompetenz vor und erwartest Bewunderung als Bezahlung.", "verdict": "Du lieferst Ergebnisse, aber Menschen in deiner Nähe werden schnell zu Publikum, Personal oder Hindernissen. Du willst Respekt, verlangst aber oft Anbetung. Dein Charme funktioniert, weil er nützlich ist, nicht weil er harmlos ist.", "blindspot": "Du glaubst, beeindruckend zu sein befreit dich von normaler emotionaler Verantwortung.", "target": { "ego": 86, "empathy": 25, "control": 70, "avoidance": 42, "volatility": 48, "discipline": 68, "envy": 62, "mask": 78, "ambition": 82, "manipulation": 64, "fear": 54 } },
+    { "title": "Du bist ein feiger Manipulator", "subtitle": "Du bestrafst Menschen, ohne zuzugeben, dass du sie bestrafst.", "verdict": "Du vermeidest offenen Streit und benutzt dann Schweigen, Schuld, Timing und plausible Ausreden, um den Raum zu kontrollieren. Du wirkst verletzt, während andere den Druck tragen, den du nicht offen aussprichst.", "blindspot": "Du glaubst, du bist nicht aggressiv, weil du ruhig bleibst.", "target": { "ego": 60, "empathy": 38, "control": 72, "avoidance": 82, "volatility": 54, "discipline": 36, "envy": 52, "mask": 78, "ambition": 48, "manipulation": 82, "fear": 70 } },
+    { "title": "Du bist ein Gefühls-Tyrann", "subtitle": "Wenn du verletzt bist, werden andere verurteilt.", "verdict": "Deine Stimmung wird zur Wahrheit, dein Schmerz zum Gesetz, und Menschen in deiner Nähe müssen den Schaden begrenzen. Du nennst es Ehrlichkeit, aber oft ist es nur unkontrollierte Wucht.", "blindspot": "Du verwechselst starke Gefühle damit, recht zu haben.", "target": { "ego": 58, "empathy": 45, "control": 46, "avoidance": 34, "volatility": 90, "discipline": 28, "envy": 66, "mask": 45, "ambition": 48, "manipulation": 48, "fear": 72 } },
+    { "title": "Du bist ein rückgratloser Vermeider", "subtitle": "Du nennst Vermeidung Frieden, weil es sauberer klingt.", "verdict": "Du gehst, verschiebst, wirst vage oder verschwindest emotional, sobald es unangenehm wird. Aus der Ferne kann das reif wirken. Aus der Nähe müssen andere die Unsicherheit tragen, der du ausweichst.", "blindspot": "Du behandelst Unbehagen als Zeichen, dass du gehen solltest, statt als Zeichen, dass du auftauchen musst.", "target": { "ego": 44, "empathy": 44, "control": 38, "avoidance": 90, "volatility": 30, "discipline": 38, "envy": 38, "mask": 62, "ambition": 34, "manipulation": 42, "fear": 78 } },
+    { "title": "Du bist ein Kontrollfreak", "subtitle": "Du löst Probleme und übersiehst die Person darin.", "verdict": "Du bist nützlich, organisiert und schwer zu entspannen. Menschen vertrauen deiner Ausführung, verstecken aber weichere Wahrheiten vor dir, weil deine Standards sich wie ein Gerichtstermin anfühlen.", "blindspot": "Du verwechselst Kontrolle mit Fürsorge, weil Kontrolle manchmal Ergebnisse bringt.", "target": { "ego": 55, "empathy": 34, "control": 90, "avoidance": 44, "volatility": 22, "discipline": 86, "envy": 36, "mask": 55, "ambition": 72, "manipulation": 54, "fear": 46 } },
+    { "title": "Du bist ein charmanter Chaot", "subtitle": "Charme trägt dich, bis Langeweile dich entlarvt.", "verdict": "Menschen mögen dich schnell und werden langsam müde. Du verkaufst Potenzial, Wärme und Intensität, verlierst aber Disziplin, sobald die Arbeit dich nicht mehr besonders fühlen lässt.", "blindspot": "Du benutzt Charme, damit man dir Muster verzeiht, die du nicht geändert hast.", "target": { "ego": 62, "empathy": 64, "control": 34, "avoidance": 66, "volatility": 76, "discipline": 22, "envy": 58, "mask": 68, "ambition": 58, "manipulation": 50, "fear": 66 } },
+    { "title": "Du bist brutal anständig", "subtitle": "Direkt, verantwortlich und trotzdem manchmal hart.", "verdict": "Du kannst die Wahrheit sagen, ohne sie als Waffe zu benutzen, und übernimmst meist Verantwortung, ohne dich als Opfer aufzuführen. Du bist nicht harmlos, aber deine Abwehrmechanismen fahren nicht das ganze Auto.", "blindspot": "Deine Standards können zu stiller Verachtung für Menschen werden, die die Grundlagen noch lernen.", "target": { "ego": 36, "empathy": 80, "control": 42, "avoidance": 24, "volatility": 28, "discipline": 84, "envy": 32, "mask": 28, "ambition": 62, "manipulation": 20, "fear": 36 } },
+    { "title": "Du bist ein bedürftiger People-Pleaser", "subtitle": "Deine Nettigkeit hat oft eine versteckte Rechnung.", "verdict": "Du liest Menschen gut und benutzt diese Fähigkeit, um sie zu managen, statt ehrlich zu sein. Ein Teil deiner Hilfe ist ein Handel: Brauch mich, bestätige mich, verlass mich nicht.", "blindspot": "Du nennst es Empathie, obwohl es Angst mit guten Manieren ist.", "target": { "ego": 34, "empathy": 76, "control": 58, "avoidance": 70, "volatility": 62, "discipline": 42, "envy": 42, "mask": 82, "ambition": 38, "manipulation": 50, "fear": 86 } }
+  ]
+}
