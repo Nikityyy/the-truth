@@ -416,13 +416,20 @@ button:not(:disabled):hover {
   text-align: center;
 }
 
-.answer-scale button:hover,
 .answer-scale button.selected,
-.answer-area button:hover,
 .answer-area button.selected {
   color: #fffaf3;
   background: var(--accent);
   border-color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .answer-scale button:hover,
+  .answer-area button:hover {
+    color: #fffaf3;
+    background: var(--accent);
+    border-color: var(--accent);
+  }
 }
 
 .answer-choice,
